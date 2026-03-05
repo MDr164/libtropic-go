@@ -1,6 +1,6 @@
 module libtropic-go
 
-go 1.26
+go 1.25
 
 require (
 	github.com/creack/goselect v0.1.2 // indirect

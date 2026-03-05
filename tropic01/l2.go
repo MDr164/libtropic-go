@@ -93,8 +93,8 @@ func l2Send(d *Device, reqID byte, payload []byte) error {
 	// crcLen = plen + 2 (the two header bytes).
 	crcLen := plen + 2
 	c := crc16(d.l2buf[:crcLen])
-	d.l2buf[crcLen] = byte(c >> 8)   // CRC high byte
-	d.l2buf[crcLen+1] = byte(c)      // CRC low byte
+	d.l2buf[crcLen] = byte(c >> 8) // CRC high byte
+	d.l2buf[crcLen+1] = byte(c)    // CRC low byte
 
 	// Total frame length: header(2) + data(plen) + crc(2) = plen + 4.
 	return l1Write(d, plen+4)

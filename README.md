@@ -1,16 +1,33 @@
 # libtropic-go
 
+>[!WARNING]
+> This is a community-driven project. While this repository is hosted by Tropic Square, the code is not officially supported or maintained by them.
+> Tropic Square is not responsible for this code. Do not use it for production unless you know what you are doing.
+
+[![CI](https://github.com/tropicsquare/libtropic-go/actions/workflows/ci.yml/badge.svg)](https://github.com/tropicsquare/libtropic-go/actions/workflows/ci.yml)
+[![Security](https://github.com/tropicsquare/libtropic-go/actions/workflows/security.yml/badge.svg)](https://github.com/tropicsquare/libtropic-go/actions/workflows/security.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/tropicsquare/libtropic-go.svg)](https://pkg.go.dev/github.com/tropicsquare/libtropic-go)
+[![Go Report Card](https://goreportcard.com/badge/github.com/tropicsquare/libtropic-go)](https://goreportcard.com/report/github.com/tropicsquare/libtropic-go)
+
 Pure-Go host driver for the [TROPIC01](https://tropicsquare.com/tropic01) secure element.
 
 This library implements the full TROPIC01 communication protocol (L1 SPI framing, L2 request/response, L3 Noise-encrypted session) with no CGo or external C dependencies. It is aligned with the reference [C library](https://github.com/tropicsquare/libtropic) and the [Rust crate](https://github.com/tropicsquare/libtropic-rs).
 
+## Firmware Compatibility
+
+| libtropic-go | TROPIC01 App FW | SPECT FW | Bootloader FW |
+|-------------|-----------------|----------|---------------|
+| v0.x        | 1.0.0–2.0.0     | 1.0.0    | 2.0.1         |
+
+For other SDK/firmware version combinations refer to the [C library compatibility table](https://github.com/tropicsquare/libtropic#firmware-compatibility).
+
 ## Installation
 
 ```sh
-go get libtropic-go
+go get github.com/tropicsquare/libtropic-go
 ```
 
-Requires Go 1.22 or later.
+Requires Go 1.25 or later.
 
 ## Quick Start
 
@@ -21,9 +38,9 @@ import (
     "fmt"
     "log"
 
-    "libtropic-go/tropic01"
-    "libtropic-go/tropic01/keys"
-    "libtropic-go/tropic01/hal/usbdongle"
+    "github.com/tropicsquare/libtropic-go/tropic01"
+    "github.com/tropicsquare/libtropic-go/tropic01/keys"
+    "github.com/tropicsquare/libtropic-go/tropic01/hal/usbdongle"
 )
 
 func main() {
@@ -98,10 +115,17 @@ See [LOWLEVEL.md](LOWLEVEL.md) for detailed API signatures, transport interface,
 ## Testing
 
 ```sh
-go test ./...
+go test -race ./...
 ```
 
 Tests use the simulator transport (`tropic01/hal/sim`) and require no hardware.
+
+To also print coverage:
+
+```sh
+go test -race -coverprofile=coverage.out ./...
+go tool cover -func=coverage.out
+```
 
 ## License
 

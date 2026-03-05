@@ -1,0 +1,54 @@
+name: Security
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    # Run every Monday at 06:00 UTC to catch newly published CVEs.
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+  # Required for uploading SARIF results to GitHub Security tab.
+  security-events: write
+
+jobs:
+  govulncheck:
+    name: govulncheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+
+      - name: Run govulncheck
+        uses: golang/govulncheck-action@v1
+        with:
+          go-version-input: '1.26'
+          go-package: ./...
+
+  gosec:
+    name: gosec
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run gosec
+        uses: securego/gosec@master
+        with:
+          # -no-fail: report findings without failing the build; the lint job
+          # (golangci-lint with gosec) is the gate.  This job surfaces results
+          # in the GitHub Security tab via SARIF.
+          args: -fmt sarif -out results.sarif -no-fail ./...
+
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
